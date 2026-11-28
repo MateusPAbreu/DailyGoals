@@ -148,6 +148,19 @@ const Main = () => {
             return (
                 <View style={[accomp[id] ? styles.goalAccomp : styles.goalNotAccomp]}>
                     <Text>{goalText}</Text>
+
+                    <Pressable
+                        onPress={() =>
+                            setGoalTrue(goalText, id)
+                        }
+                    >
+                        <SymbolView
+                        // Or maybe change the color...
+                            name={{android: 'check', web: 'check'}}
+                            tintColor="#36454F"
+                            size={20}
+                        />
+                    </Pressable>
                     <Switch
 
                         value={accomp[id] === 1}
