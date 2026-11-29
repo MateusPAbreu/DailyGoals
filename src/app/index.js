@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useEffect, useState } from 'react';
-import { Button, FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Button, FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 // import { isEnabled } from 'react-native/Libraries/Performance/Systrace';
 import { NavigationContainer } from '@react-navigation/native';
@@ -156,19 +156,19 @@ const Main = () => {
                     >
                         <SymbolView
                         // Or maybe change the color...
-                            name={{android: 'check', web: 'check'}}
-                            tintColor="#36454F"
+                            name={[accomp[id] ? {android: 'check', web: 'check'} : {android: 'close', web: 'close'}]}
+                            tintColor={[accomp[id] ? '#00FF00' : '#FF0000']}
                             size={20}
                         />
                     </Pressable>
-                    <Switch
+                    {/* <Switch
 
                         value={accomp[id] === 1}
                         trackColor={{ false: '#757577', true: '#91b0ff' }}
                         thumbColor={'#f5dd4b'}
                         onValueChange={() => setGoalTrue(goalText, id)}
 
-                    />
+                    /> */}
                 </View>
             )
         }
