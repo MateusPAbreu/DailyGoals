@@ -54,8 +54,15 @@ const Main = () => {
             () => {
                 loadDailyGoals();
                 dailyGoalsPercentage();
-                // GoalsList();
-                // loadCurrentGoals();
+
+                async () => {
+                    const accomplishment = await getAccomplished(id);
+                    setAccomp(prevState => ({
+                        ...prevState,
+                        [id]: accomplishment
+                    }));
+                }
+
 
             }, [])
     )
@@ -65,9 +72,11 @@ const Main = () => {
         supportPercent();
         // loadCurrentGoals();
 
-        // async () => {
-        //     userDailyGoals = await getGoalWithDate(sqlDay);
-        // }
+        async () => {
+            var goalsOfTheDay = await getAllGoalsDaily(sqlDay);
+            console.log("Goals of the day " + goalsOfTheDay)
+            setAccomp(goalsOfTheDay);
+        }
 
         // prevDay();
     }, []);
@@ -135,7 +144,12 @@ const Main = () => {
 
     }
 
+
+
     const GoalDisplay = ({ goalText, id, accomplished }) => {
+        // var goalAccomplished = getAccomplished(id);
+        // console.log("In goal display " + JSON.stringify(goalAccomplished));
+        // setAccompDaily(id);
 
         if (sqlDay != sqliteDay) {
             return (
@@ -155,10 +169,10 @@ const Main = () => {
                         }
                     >
                         <SymbolView
-                        // Or maybe change the color...
-                            name={[accomp[id] ? {android: 'check', web: 'check'} : {android: 'close', web: 'close'}]}
-                            tintColor={[accomp[id] ? '#00FF00' : '#FF0000']}
-                            size={20}
+                            // [accomp[id] ? {android: 'check', web: 'check'} : {android: 'close', web: 'close'}]
+                            name={accomp[id] ? { android: 'check', web: 'check' } : { android: 'close', web: 'close' }}
+                            tintColor={accomp[id] ? '#00FF00' : '#FF0000'}
+                            size={30}
                         />
                     </Pressable>
                     {/* <Switch
@@ -367,8 +381,8 @@ const styles = StyleSheet.create({
     }
 })
 
-export function shareDailyGoalsWithConfig(){
-    return userDailyGoals;   
+export function shareDailyGoalsWithConfig() {
+    return userDailyGoals;
 }
 
 export default Main;
