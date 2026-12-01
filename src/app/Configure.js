@@ -35,14 +35,14 @@ function Configure({ route }) {
     const [firstTime, setFirstTime] = useState();
     const [lastTime, setLastTime] = useState()
     const [buttonState, setButtonState] = useState(showPerce.toString());
-    let totalGoals = 0;
-    let accomplishedGoals = 0;
+    const [totalGoals, setTotalGoals] = useState(0);
+    const [accomplishedGoals, setAccomplishedGoals] = useState(0);
     // const dailyGoals = getCurrentDailyGoals();
-    console.log(route);
+    // console.log(route);
 
     async function setUpNotification() {
 
-        console.log(getNotified)
+        // console.log(getNotified)
         if (getNotified) {
             const firstN = firstTime.toTimeString().slice(0, 5);
             const lastN = lastTime.toTimeString().slice(0, 5);
@@ -130,14 +130,16 @@ function Configure({ route }) {
                     />
 
                     <Button
-                        onPress={() => {
+                        onPress={async () => {
                             //so many side effects...
                             setShowModalStats(!showModalStats);
                             const currentDate = new Date();
                             let dayNum = currentDate.getDay();
-                            let tasks = weeklyAccomplished(dayNum);
-                            accomplishedGoals = tasks[0];
-                            totalGoals = tasks[1];
+                            let tasks = await weeklyAccomplished(dayNum);
+                            console.log("Tasks "+ JSON.stringify(tasks))
+                            setAccomplishedGoals(tasks[0]);
+                            setTotalGoals(tasks[1]);
+                            console.log("Tasks "+ accomplishedGoals + " " + totalGoals)
                         }}
                         title="Check weekly progress"
                     />

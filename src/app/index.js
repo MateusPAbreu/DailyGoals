@@ -133,10 +133,10 @@ const Main = () => {
     //what about getGoalTrue???
     async function getGoalTrue(){
         let todayGoals = await getAllGoalsDaily(sqlDay);
-        console.log("Todays's goals: "+ JSON.stringify(todayGoals) + " " + todayGoals.length); 
-        console.log("Test map "+ JSON.stringify(todayGoals[0]["id"]))
+        // console.log("Todays's goals: "+ JSON.stringify(todayGoals) + " " + todayGoals.length); 
+        // console.log("Test map "+ JSON.stringify(todayGoals[0]["id"]))
         for(let i = 0; i< todayGoals.length; i++){
-            console.log(i);
+            // console.log(i);
             setAccomp(prevState => ({
                 ...prevState,
                 [todayGoals[i]["id"]]: todayGoals[i]["accomplished"]
