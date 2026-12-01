@@ -51,9 +51,8 @@ export async function getGoal(id) {
 
 export async function getAllGoalsDaily(date) {
     const db = await initDatabase();
-    const allGoals = await db.getAllAsync('SELECT accomplished FROM goals WHERE goals.date=?', [date]);
-    const allGoalsValue = allGoals.map(row => row.accomplished);
-    return allGoalsValue;
+    const allGoals = await db.getAllAsync('SELECT id, accomplished FROM goals WHERE goals.date=?', [date]);
+    return allGoals;
 }
 
 export async function setAccomplished(goalText, id) {

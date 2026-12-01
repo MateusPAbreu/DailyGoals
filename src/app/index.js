@@ -54,15 +54,7 @@ const Main = () => {
             () => {
                 loadDailyGoals();
                 dailyGoalsPercentage();
-
-                async () => {
-                    const accomplishment = await getAccomplished(id);
-                    setAccomp(prevState => ({
-                        ...prevState,
-                        [id]: accomplishment
-                    }));
-                }
-
+                getGoalTrue();
 
             }, [])
     )
@@ -71,12 +63,6 @@ const Main = () => {
         setSqlDay(sqliteDay);
         supportPercent();
         // loadCurrentGoals();
-
-        async () => {
-            var goalsOfTheDay = await getAllGoalsDaily(sqlDay);
-            console.log("Goals of the day " + goalsOfTheDay)
-            setAccomp(goalsOfTheDay);
-        }
 
         // prevDay();
     }, []);
@@ -144,6 +130,11 @@ const Main = () => {
 
     }
 
+    //what about getGoalTrue???
+    async function getGoalTrue(){
+        var todayGoals = await getAllGoalsDaily(sqlDay);
+        console.log("Todays's goals: "+ JSON.stringify(todayGoals)); //I can absolutely work with this.... just need a nap first lol
+    }
 
 
     const GoalDisplay = ({ goalText, id, accomplished }) => {
