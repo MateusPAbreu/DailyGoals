@@ -40,7 +40,7 @@ export async function initDatabase() {
 
 export async function allRows() {
     const goals = await db.getAllAsync('SELECT * FROM goals');
-    console.log("Current goals: ", JSON.stringify(goals, null, 2));
+    // console.log("Current goals: ", JSON.stringify(goals, null, 2));
 };
 
 
@@ -51,19 +51,25 @@ export async function getGoal(id) {
 
 export async function getAllGoalsDaily(date) {
     const db = await initDatabase();
-    const allGoals = await db.getAllAsync('SELECT id, accomplished FROM goals WHERE goals.date=?', [date]);
-    return allGoals;
+
+    //I need to check to see if the date was already inserted, otherwise if I try to call for a date that is still empty it would break
+    const exists = await db.getFirstAsync('SELECT EXISTS(SELECT 1 FROM goals WHERE date=?)', [date]);
+  
+    if(exists['EXISTS(SELECT 1 FROM goals WHERE date=?)'] === 1){
+        const allGoals = await db.getAllAsync('SELECT id, accomplished FROM goals WHERE goals.date=?', [date]);
+        return allGoals;
+    }
 }
 
 export async function setAccomplished(goalText, id) {
     await db.runAsync('UPDATE goals SET accomplished = CASE WHEN accomplished = 1 THEN 0 ELSE 1 END WHERE goals.goalText=? AND goals.id=?', [goalText, id])
-    console.log(goalText + "accomplished")
+    // console.log(goalText + "accomplished")
 }
 
 export async function getAccomplished(id) {
     //just figure out how to check out a column instead of just a row
     const accomp = await db.getFirstAsync('SELECT accomplished FROM goals WHERE goals.id=?', [id]);
-    console.log("Accomp  " + accomp.accomplished)
+    // console.log("Accomp  " + accomp.accomplished)
     return accomp.accomplished;
 }
 
@@ -85,14 +91,14 @@ export async function getGoalWithDate(date) {
     // Check if current day has already established goals
     const db = await initDatabase();
 
-    console.log("Has goals "+date);
+    // console.log("Has goals "+date);
 
     //I think the problem is here...
     const hasGoals = await db.runAsync('SELECT COUNT(*) FROM goals WHERE goals.date=?', [date]);
 
     const testGoals = await db.getAllAsync('SELECT goalText FROM goals WHERE date=?', [date]);
 
-    console.log("Testing goals "+ JSON.stringify(testGoals) + " " + testGoals.length)
+    // console.log("Testing goals "+ JSON.stringify(testGoals) + " " + testGoals.length)
     // console.log("Has goals "+ JSON.stringify(goalDates))
     
     if (testGoals.length > 0) { //automatically render the goals

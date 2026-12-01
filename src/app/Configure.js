@@ -221,7 +221,7 @@ function Configure({ route }) {
                                 onPress={() => setShowModalStats(!showModalStats)}
                             >
                                 <SymbolView
-                                    name={{ ios: 'arrow.backward', android: 'arrow_back', web: 'arrow_back' }}
+                                    name={{ ios: 'arrow.backward', android: 'close', web: 'close' }}
                                     tintColor="#36454F"
                                     size={20}
                                 />
