@@ -133,7 +133,16 @@ const Main = () => {
     //what about getGoalTrue???
     async function getGoalTrue(){
         var todayGoals = await getAllGoalsDaily(sqlDay);
-        console.log("Todays's goals: "+ JSON.stringify(todayGoals)); //I can absolutely work with this.... just need a nap first lol
+        console.log("Todays's goals: "+ JSON.stringify(todayGoals) + " " + todayGoals.length); //I can absolutely work with this.... just need a nap first lol
+        var test = JSON.stringify(todayGoals);
+        console.log("Test map "+ JSON.stringify(todayGoals[0]["id"]))
+        for(let i = 0; i< todayGoals.length; i++){
+            console.log(i);
+            setAccomp(prevState => ({
+                ...prevState,
+                [todayGoals[i]["id"]]: todayGoals[i]["accomplished"]
+            }));
+        }
     }
 
 
@@ -141,6 +150,9 @@ const Main = () => {
         // var goalAccomplished = getAccomplished(id);
         // console.log("In goal display " + JSON.stringify(goalAccomplished));
         // setAccompDaily(id);
+        if(accomp.length === 0){
+            getGoalTrue();
+        }
 
         if (sqlDay != sqliteDay) {
             return (
