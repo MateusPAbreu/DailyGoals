@@ -10,8 +10,8 @@ import { Notify, firstDailyReminder, getUserPermission } from './Notifications';
 import { shareDailyGoalsWithConfig } from './index';
 
 
-var showPerce = false;
-var dailyGoals = shareDailyGoalsWithConfig();
+let showPerce = false;
+let dailyGoals = shareDailyGoalsWithConfig();
 
 console.log(dailyGoals)
 
@@ -35,8 +35,8 @@ function Configure({ route }) {
     const [firstTime, setFirstTime] = useState();
     const [lastTime, setLastTime] = useState()
     const [buttonState, setButtonState] = useState(showPerce.toString());
-    var totalGoals = 0;
-    var accomplishedGoals = 0;
+    let totalGoals = 0;
+    let accomplishedGoals = 0;
     // const dailyGoals = getCurrentDailyGoals();
     console.log(route);
 
@@ -134,8 +134,8 @@ function Configure({ route }) {
                             //so many side effects...
                             setShowModalStats(!showModalStats);
                             const currentDate = new Date();
-                            var dayNum = currentDate.getDay();
-                            var tasks = weeklyAccomplished(dayNum);
+                            let dayNum = currentDate.getDay();
+                            let tasks = weeklyAccomplished(dayNum);
                             accomplishedGoals = tasks[0];
                             totalGoals = tasks[1];
                         }}

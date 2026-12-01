@@ -132,9 +132,8 @@ const Main = () => {
 
     //what about getGoalTrue???
     async function getGoalTrue(){
-        var todayGoals = await getAllGoalsDaily(sqlDay);
-        console.log("Todays's goals: "+ JSON.stringify(todayGoals) + " " + todayGoals.length); //I can absolutely work with this.... just need a nap first lol
-        var test = JSON.stringify(todayGoals);
+        let todayGoals = await getAllGoalsDaily(sqlDay);
+        console.log("Todays's goals: "+ JSON.stringify(todayGoals) + " " + todayGoals.length); 
         console.log("Test map "+ JSON.stringify(todayGoals[0]["id"]))
         for(let i = 0; i< todayGoals.length; i++){
             console.log(i);
