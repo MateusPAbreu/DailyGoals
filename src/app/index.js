@@ -69,19 +69,22 @@ const Main = () => {
 
     function prevDay() {
         //maybe try this with sql
-
+        //Prev day doesn't exist in the db!!!!!!
         previousDay.setDate(previousDay.getDate() - 1);
         //This is necessary so one affects the other
-        futureDay.setDate(previousDay.getDate())
+        setFutureDay(previousDay)
+        // futureDay = previousDay;
+
+        console.log(previousDay.getDate() + " " + futureDay.getDate());
         setSqlDay(previousDay.toISOString().split('T')[0]);
 
+        setDailyGoals([]);
         loadCurrentGoals();
         loadDailyGoals();
         dailyGoalsPercentage();
         GoalsList();
 
 
-        // setDailyGoals([]);
         // This is not the behaviour I want, I want the dailyGoals to change entirely
     }
 
@@ -89,9 +92,13 @@ const Main = () => {
 
         // console.log(futureDay.getDate()+1)
         futureDay.setDate(futureDay.getDate() + 1);
-        previousDay.setDate(futureDay.getDate())
+        setPreviousDay(futureDay);
+        // previousDay = futureDay;
+
+        console.log(previousDay + " " + futureDay);
+
         setSqlDay(futureDay.toISOString().split('T')[0]);
-        // setDailyGoals([]);
+        setDailyGoals([]);
 
         loadCurrentGoals();
         loadDailyGoals();

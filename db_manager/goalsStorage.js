@@ -54,10 +54,12 @@ export async function getAllGoalsDaily(date) {
 
     //I need to check to see if the date was already inserted, otherwise if I try to call for a date that is still empty it would break
     const exists = await db.getFirstAsync('SELECT EXISTS(SELECT 1 FROM goals WHERE date=?)', [date]);
-  
-    if(exists['EXISTS(SELECT 1 FROM goals WHERE date=?)'] === 1){
+
+    if (exists['EXISTS(SELECT 1 FROM goals WHERE date=?)'] === 1) {
         const allGoals = await db.getAllAsync('SELECT id, accomplished FROM goals WHERE goals.date=?', [date]);
         return allGoals;
+    }else{
+        return [];
     }
 }
 
@@ -79,7 +81,7 @@ export async function weeklyAccomplished(n) {
     var success = 0;
     var trackRecord = [];
 
-    for(let i = 0; i < total.length; i++){
+    for (let i = 0; i < total.length; i++) {
         success = parseInt(total[i]['accomplished']) + success
     }
     trackRecord.push(success, total.length)
@@ -91,19 +93,13 @@ export async function getGoalWithDate(date) {
     // Check if current day has already established goals
     const db = await initDatabase();
 
-    // console.log("Has goals "+date);
-
-    //I think the problem is here...
-    const hasGoals = await db.runAsync('SELECT COUNT(*) FROM goals WHERE goals.date=?', [date]);
+    const exists = await db.getFirstAsync('SELECT EXISTS(SELECT 1 FROM goals WHERE date=?)', [date]);
 
     const testGoals = await db.getAllAsync('SELECT goalText FROM goals WHERE date=?', [date]);
 
-    // console.log("Testing goals "+ JSON.stringify(testGoals) + " " + testGoals.length)
-    // console.log("Has goals "+ JSON.stringify(goalDates))
-    
     if (testGoals.length > 0) { //automatically render the goals
         // console.log("here")
-        
+
         const goalDates = await db.getAllAsync('SELECT * FROM goals WHERE goals.date=?', [date]);
         // console.log(goalDates);
         return goalDates;
@@ -111,6 +107,23 @@ export async function getGoalWithDate(date) {
         console.log("Null")
         return null;
     }
+    // if (exists['EXISTS(SELECT 1 FROM goals WHERE date=?)'] === 1) {
+
+    //     const testGoals = await db.getAllAsync('SELECT goalText FROM goals WHERE date=?', [date]);
+
+    //     if (testGoals.length > 0) { //automatically render the goals
+    //         // console.log("here")
+
+    //         const goalDates = await db.getAllAsync('SELECT * FROM goals WHERE goals.date=?', [date]);
+    //         // console.log(goalDates);
+    //         return goalDates;
+    //     } else {
+    //         console.log("Null")
+    //         return null;
+    //     }
+    // } else {
+    //     return null;
+    // }
 };
 
 export async function setGoal(goalText, date, accomplished) {
