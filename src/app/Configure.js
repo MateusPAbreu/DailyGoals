@@ -2,7 +2,7 @@ import { DateTimePicker, Host } from '@expo/ui/jetpack-compose';
 import { useNavigation } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
-import { Alert, Button, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { allRows, clearConfig, initDatabase, setNotif } from '../../db_manager/configStorage';
 import { clearDatabase, weeklyAccomplished } from '../../db_manager/goalsStorage';
@@ -64,7 +64,8 @@ function Configure({ route }) {
     const ShowPercentage = () => {
         return (
 
-            <Button
+            <TouchableOpacity
+                style={styles.buttons}
                 onPress={
                     () => {
                         allRows();
@@ -72,9 +73,21 @@ function Configure({ route }) {
                         changeShowPerc();
                         setButtonState(showPerce.toString());
                     }
-                }
-                title={buttonState}
-            />
+                }>
+                <Text>{buttonState}</Text>
+
+            </TouchableOpacity>
+            // <Button
+            //     onPress={
+            //         () => {
+            //             allRows();
+
+            //             changeShowPerc();
+            //             setButtonState(showPerce.toString());
+            //         }
+            //     }
+            //     title={buttonState}
+            // />
 
         )
 
@@ -105,44 +118,92 @@ function Configure({ route }) {
                 <ReturnHome />
 
                 <View>
-                    <Button
+                    <TouchableOpacity
+                        style={styles.buttons}
+                        onPress={() => setShowModal(true)}
+                    >
+                        <Text>Configure notifications</Text>
+                    </TouchableOpacity>
+                    {/* <Button
                         onPress={() => setShowModal(true)}
                         title="Do you want notifications?"
-                    />
+                    /> */}
 
-                    <Button
+                    <TouchableOpacity
+                        style={styles.buttons}
+
+                        onPress={() => setUpNotification()}
+
+                    >
+                        <Text>Set notification</Text>
+                    </TouchableOpacity>
+                    {/* <Button
                         onPress={() => setUpNotification()}
                         title="Set notification"
 
-                    />
+                    /> */}
 
                     <ShowPercentage />
 
 
-                    <Button
+                    <TouchableOpacity
+                        style={styles.buttons}
+
+                        onPress={() => clearDatabase()}
+
+                    >
+                        <Text>Clear goals</Text>
+                    </TouchableOpacity>
+                    {/* <Button
                         onPress={() => clearDatabase()}
                         title="Clear goals"
-                    />
+                    /> */}
 
-                    <Button
+
+                    <TouchableOpacity
+                        style={styles.buttons}
+
+                        onPress={() => clearConfig()}
+
+                    >
+                        <Text>Clear notifications</Text>
+                    </TouchableOpacity>
+                    {/* <Button
                         onPress={() => clearConfig()}
                         title="Clear notifications"
-                    />
+                    /> */}
 
-                    <Button
+                    <TouchableOpacity
+                        style={styles.buttons}
+
                         onPress={async () => {
                             //so many side effects...
                             setShowModalStats(!showModalStats);
                             const currentDate = new Date();
                             let dayNum = currentDate.getDay();
                             let tasks = await weeklyAccomplished(dayNum);
-                            console.log("Tasks "+ JSON.stringify(tasks))
+                            console.log("Tasks " + JSON.stringify(tasks))
                             setAccomplishedGoals(tasks[0]);
                             setTotalGoals(tasks[1]);
-                            console.log("Tasks "+ accomplishedGoals + " " + totalGoals)
+                            console.log("Tasks " + accomplishedGoals + " " + totalGoals)
+                        }}
+                    >
+                        <Text>Check weekly progress</Text>
+                    </TouchableOpacity>
+                    {/* <Button
+                        onPress={async () => {
+                            //so many side effects...
+                            setShowModalStats(!showModalStats);
+                            const currentDate = new Date();
+                            let dayNum = currentDate.getDay();
+                            let tasks = await weeklyAccomplished(dayNum);
+                            console.log("Tasks " + JSON.stringify(tasks))
+                            setAccomplishedGoals(tasks[0]);
+                            setTotalGoals(tasks[1]);
+                            console.log("Tasks " + accomplishedGoals + " " + totalGoals)
                         }}
                         title="Check weekly progress"
-                    />
+                    /> */}
 
                     <Modal
                         animationType='fade'
@@ -252,8 +313,9 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingBottom: 50,
     },
-    buttons:{
-        
+    buttons: {
+        margin: 3,
+        borderWidth: 2,
     }
 })
 
