@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useEffect, useState } from 'react';
-import { Button, FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 // import { isEnabled } from 'react-native/Libraries/Performance/Systrace';
 import { NavigationContainer } from '@react-navigation/native';
@@ -62,9 +62,6 @@ const Main = () => {
     useEffect(() => {
         setSqlDay(sqliteDay);
         supportPercent();
-        // loadCurrentGoals();
-
-        // prevDay();
     }, []);
 
     function prevDay() {
@@ -72,7 +69,7 @@ const Main = () => {
         //Prev day doesn't exist in the db!!!!!!
         previousDay.setDate(previousDay.getDate() - 1);
         //This is necessary so one affects the other
-        setFutureDay(previousDay)
+        setFutureDay(previousDay);
         // futureDay = previousDay;
 
         console.log(previousDay.getDate() + " " + futureDay.getDate());
@@ -137,13 +134,11 @@ const Main = () => {
 
     }
 
-    //what about getGoalTrue???
-    async function getGoalTrue(){
+    async function getGoalTrue() {
         let todayGoals = await getAllGoalsDaily(sqlDay);
-        // console.log("Todays's goals: "+ JSON.stringify(todayGoals) + " " + todayGoals.length); 
-        // console.log("Test map "+ JSON.stringify(todayGoals[0]["id"]))
-        for(let i = 0; i< todayGoals.length; i++){
-            // console.log(i);
+
+        for (let i = 0; i < todayGoals.length; i++) {
+
             setAccomp(prevState => ({
                 ...prevState,
                 [todayGoals[i]["id"]]: todayGoals[i]["accomplished"]
@@ -153,23 +148,21 @@ const Main = () => {
 
 
     const GoalDisplay = ({ goalText, id, accomplished }) => {
-        // var goalAccomplished = getAccomplished(id);
-        // console.log("In goal display " + JSON.stringify(goalAccomplished));
-        // setAccompDaily(id);
-        if(accomp.length === 0){
+
+        if (accomp.length === 0) {
             getGoalTrue();
         }
 
         if (sqlDay != sqliteDay) {
             return (
-                <View style={[accomp[id] ? styles.goalAccomp : styles.goalNotAccomp]}>
+                <View style={styles.goal}>
                     <Text>{goalText}</Text>
                 </View>
             )
         } else {
 
             return (
-                <View style={[accomp[id] ? styles.goalAccomp : styles.goalNotAccomp]}>
+                <View style={styles.goal}>
                     <Text>{goalText}</Text>
 
                     <Pressable
@@ -184,14 +177,7 @@ const Main = () => {
                             size={30}
                         />
                     </Pressable>
-                    {/* <Switch
 
-                        value={accomp[id] === 1}
-                        trackColor={{ false: '#757577', true: '#91b0ff' }}
-                        thumbColor={'#f5dd4b'}
-                        onValueChange={() => setGoalTrue(goalText, id)}
-
-                    /> */}
                 </View>
             )
         }
@@ -210,7 +196,6 @@ const Main = () => {
     }
 
     async function loadDailyGoals() {
-        // await setGoal(userGoal, sqliteDay, false);
         const currentGoals = await getGoalWithDate(sqlDay);
         setDailyGoals(currentGoals);
 
@@ -260,6 +245,7 @@ const Main = () => {
 
             return (
                 <FlatList
+                    style={styles.listStyle}
                     data={dailyGoals}
                     // renderItem={({ item }) => renderData(item)}
                     keyExtractor={(item) => item.id.toString()}
@@ -290,78 +276,71 @@ const Main = () => {
                     <View style={styles.header}>
                         <Pressable
                             onPress={() => prevDay()}
+
                         >
                             <SymbolView
                                 name={{ ios: 'arrow.backward', android: 'arrow_back', web: 'arrow_back' }}
                                 tintColor="#36454F"
-                                size={20}
+                                size={32}
                             />
                         </Pressable>
-                        <Text> {sqlDay} </Text>
+                        <Text style={styles.headerDate}> {sqlDay} </Text>
 
                         <Pressable
                             onPress={() => nextDay()}
+
                         >
                             <SymbolView
                                 name={{ ios: 'arrow.forward', android: 'arrow_forward', web: 'arrow_forward' }}
                                 tintColor="#36454F"
-                                size={20}
+                                size={32}
+
                             />
                         </Pressable>
 
                     </View>
 
-                    <View><Text>Set your goal:</Text></View>
-                    <Pressable>
+                    <View><Text style={styles.setGoal}>Set your goal:</Text></View>
+
+                    <TextInput
+                        style={styles.input}
+                        onChangeText={setUserGoal}
+                        // onKeyPress={e => handleKeyPress(e)}
+                        value={userGoal}
+                    />
+                    <View style={styles.inputView}>
 
 
-                        <TextInput
-                            style={styles.input}
-                            onChangeText={setUserGoal}
-                            // onKeyPress={e => handleKeyPress(e)}
-                            value={userGoal}
-                        />
-                        <Button
-                            onPress={() => {
-                                if (userGoal == "" || userGoal == null) {
-                                    console.log("Empty input")
-                                }
-                                else if (sqlDay < sqliteDay) {
-                                    console.log("Can't add goals to previous days")
-                                }
-                                else {
-                                    settingGoal();
-                                    loadDailyGoals();
-                                    dailyGoalsPercentage();
-                                }
-                            }
-                            }
-                            title="Enter"
-                        />
+                        <View style={styles.buttonView}>
+                            <TouchableOpacity
+                                style={styles.button}
+                                onPress={() => {
+                                    if (userGoal == "" || userGoal == null) {
+                                        console.log("Empty input")
+                                    }
+                                    else if (sqlDay < sqliteDay) {
+                                        console.log("Can't add goals to previous days")
+                                    }
+                                    else {
+                                        settingGoal();
+                                        loadDailyGoals();
+                                        dailyGoalsPercentage();
+                                    }
+                                }}
+                            >
 
-                        {/* <Button
-                            onPress={()=> {
-                                loadCurrentGoals(),
-                                GoalsList()
-                            }}
-                            title="Display list"
-                        /> */}
+                                <Text style={styles.buttonText}>ENTER</Text>
+                            </TouchableOpacity>
+
+                        </View>
 
 
-                    </Pressable>
+                    </View>
 
                 </ScrollView>
 
                 <GoalsList />
-                {/* <FlatList
-                    data={dailyGoals}
-                    // renderItem={({ item }) => renderData(item)}
-                    keyExtractor={(item) => item.id.toString()}
-                    renderItem={({ item }) => <GoalDisplay goalText={item.goalText}
-                        id={item.id}
-                        accomplished={item.accomplished} />}
-                // extraData={dailyGoals}
-                /> */}
+
 
             </SafeAreaView>
         </SafeAreaProvider>
@@ -376,17 +355,61 @@ const styles = StyleSheet.create({
     input: {
         height: 40,
         margin: 12,
-        borderWidth: 1,
+        borderWidth: 2,
         padding: 10,
     },
     header: {
         flexDirection: 'row',
+        justifyContent: 'space-between',
+        borderWidth: 3,
+        margin: 10
+    },
+    headerDate: {
+        fontSize: 25,
+
+    },
+    setGoal: {
+        textAlign: 'center',
+        fontWeight: 'bold',
+        fontSize: 20
+    },
+    goal:{
+        backgroundColor: 'beige',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+
     },
     goalNotAccomp: {
         backgroundColor: '#ff4500'
     },
     goalAccomp: {
         backgroundColor: '#adff2f'
+    },
+    inputView: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    buttonView: {
+        width: 100,
+        height: 30,
+        backgroundColor: 'beige',
+        margin: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    button: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        // alignItems: 'center'
+    },
+    buttonText:{
+        fontSize: 15,
+
+    },
+    listStyle:{
+        backgroundColor: 'white',
+        borderWidth: 2
     }
 })
 

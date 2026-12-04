@@ -251,6 +251,9 @@ const styles = StyleSheet.create({
     scroll: {
         flex: 1,
         paddingBottom: 50,
+    },
+    buttons:{
+        
     }
 })
 
