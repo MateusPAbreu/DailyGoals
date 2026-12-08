@@ -117,7 +117,7 @@ function Configure({ route }) {
             <SafeAreaView style={styles.container}>
                 <ReturnHome />
 
-                <View>
+                <View style={styles.buttonsView}>
                     <TouchableOpacity
                         style={styles.buttons}
                         onPress={() => setShowModal(true)}
@@ -190,20 +190,6 @@ function Configure({ route }) {
                     >
                         <Text>Check weekly progress</Text>
                     </TouchableOpacity>
-                    {/* <Button
-                        onPress={async () => {
-                            //so many side effects...
-                            setShowModalStats(!showModalStats);
-                            const currentDate = new Date();
-                            let dayNum = currentDate.getDay();
-                            let tasks = await weeklyAccomplished(dayNum);
-                            console.log("Tasks " + JSON.stringify(tasks))
-                            setAccomplishedGoals(tasks[0]);
-                            setTotalGoals(tasks[1]);
-                            console.log("Tasks " + accomplishedGoals + " " + totalGoals)
-                        }}
-                        title="Check weekly progress"
-                    /> */}
 
                     <Modal
                         animationType='fade'
@@ -228,7 +214,7 @@ function Configure({ route }) {
                                 <SymbolView
                                     name={{ ios: 'arrow.backward', android: 'arrow_back', web: 'arrow_back' }}
                                     tintColor="#36454F"
-                                    size={20}
+                                    size={25}
                                 />
                             </Pressable>
 
@@ -272,29 +258,30 @@ function Configure({ route }) {
 
                     <Modal
                         animationType='fade'
-                        transparent={true}
+                        transparent={false}
                         visible={showModalStats}
                         onRequestClose={() => {
                             Alert.alert('Stats modal has been closed.');
                             setShowModalStats(!showModalStats);
                         }}
                     >
-                        <View>
+                        <View >
                             <Pressable
                                 onPress={() => setShowModalStats(!showModalStats)}
                             >
                                 <SymbolView
                                     name={{ ios: 'arrow.backward', android: 'close', web: 'close' }}
-                                    tintColor="#36454F"
-                                    size={20}
+                                    tintColor="#1f2d37"
+                                    size={25}
                                 />
                             </Pressable>
+                            <View style={styles.modalView}>
+                                <Text style={styles.modalTexts}>Total Goals:</Text>
+                                <Text style={styles.modalTexts}>{totalGoals}</Text>
 
-                            <Text>Total Goals:</Text>
-                            <Text>{totalGoals}</Text>
-
-                            <Text>Accomplished Goals:</Text>
-                            <Text>{accomplishedGoals}</Text>
+                                <Text style={styles.modalTexts}>Accomplished Goals:</Text>
+                                <Text style={styles.modalTexts}>{accomplishedGoals}</Text>
+                            </View>
                         </View>
                     </Modal>
                 </View>
@@ -309,13 +296,27 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
+    buttonsView: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '70%',
+    },
     scroll: {
         flex: 1,
         paddingBottom: 50,
     },
     buttons: {
+        width: 145,
         margin: 3,
         borderWidth: 2,
+    },
+    modalView: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '50%',
+    },
+    modalTexts: {
+        fontSize: 30,
     }
 })
 
